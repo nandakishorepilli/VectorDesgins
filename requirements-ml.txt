@@ -1,0 +1,4 @@
+# Install torch manually from https://pytorch.org/get-started/locally/ first.
+# Select the CUDA build compatible with the local NVIDIA driver; this project
+# deliberately does not force a large framework or CUDA download.
+torch>=2.2

@@ -1,0 +1,9 @@
+[
+  {
+    "path": "art.svg",
+    "status": "rejected",
+    "code": "import_failed",
+    "message": "Duplicate SVG or normalized geometry already exists in this dataset.",
+    "sample_id": null
+  }
+]

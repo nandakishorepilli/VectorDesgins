@@ -1,0 +1,5 @@
+# Optional dependencies only for legacy_raster/. The primary application does not import them.
+-r requirements.txt
+numpy>=1.26
+opencv-python-headless>=4.10
+vtracer>=0.6.11

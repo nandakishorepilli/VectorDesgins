@@ -1,0 +1,73 @@
+{
+  "dataset_schema_version": "1.0",
+  "sample_id": "svg-d653e1aef695a7f8",
+  "description": "A reviewed rectangle with a diagonal line.",
+  "description_status": "reviewed_manual",
+  "svg_path": "samples/svg-d653e1aef695a7f8.svg",
+  "vector_path": "samples/svg-d653e1aef695a7f8.json",
+  "source": "Test creator",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "validation_status": "validated",
+  "dataset_version": "0.1.0",
+  "svg_sha256": "9a5220c7b071b1ddde168b5e6ad2a6921db3d526831634c049a7b573aca7bf7d",
+  "geometry_sha256": "d653e1aef695a7f8dda245172ab6e79d7bc8dc28fc36a8a080de61e8715fad08",
+  "vector": {
+    "schema_version": "1.0",
+    "canvas": {
+      "width": 256,
+      "height": 256,
+      "view_box": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    "layers": [
+      {
+        "id": "layer1",
+        "name": "Artwork",
+        "shapes": [
+          {
+            "id": "shape1",
+            "fill": "none",
+            "stroke": "#000000",
+            "stroke_width": 5.12,
+            "type": "path",
+            "commands": [
+              {
+                "cmd": "M",
+                "x": 0.0,
+                "y": 0.0
+              },
+              {
+                "cmd": "L",
+                "x": 256.0,
+                "y": 128.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "layer2",
+        "name": "base",
+        "shapes": [
+          {
+            "id": "shape2",
+            "fill": "#abc",
+            "stroke": "none",
+            "stroke_width": 0.0,
+            "type": "rect",
+            "x": 25.6,
+            "y": 12.8,
+            "width": 76.8,
+            "height": 51.2
+          }
+        ]
+      }
+    ],
+    "title": "Imported SVG"
+  }
+}

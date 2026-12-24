@@ -1,0 +1,16 @@
+{
+  "benchmark_version": "0.1",
+  "status": "blocked_no_approved_held_out_samples",
+  "selection_rule": "Freeze reviewed sample IDs from one dataset version and keep their source/family out of training.",
+  "sample_ids": [],
+  "metrics": [
+    "svg_validity",
+    "geometry_validity",
+    "generation_time_seconds",
+    "path_complexity",
+    "coordinate_accuracy_after_canonical_alignment",
+    "human_prompt_to_design_relevance",
+    "rendering_similarity_when_renderer_is_available"
+  ],
+  "note": "No benchmark samples or scores are included because the repository has zero approved dataset samples."
+}

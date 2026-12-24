@@ -1,0 +1,35 @@
+{
+  "dataset_schema_version": "1.0",
+  "dataset_version": "0.1.0",
+  "samples": [
+    {
+      "sample_id": "svg-d653e1aef695a7f8",
+      "description": "A reviewed rectangle with a diagonal line.",
+      "description_status": "reviewed_manual",
+      "svg_path": "samples/svg-d653e1aef695a7f8.svg",
+      "vector_path": "samples/svg-d653e1aef695a7f8.json",
+      "source": "Test creator",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "validation_status": "validated",
+      "dataset_version": "0.1.0",
+      "svg_sha256": "9a5220c7b071b1ddde168b5e6ad2a6921db3d526831634c049a7b573aca7bf7d",
+      "geometry_sha256": "d653e1aef695a7f8dda245172ab6e79d7bc8dc28fc36a8a080de61e8715fad08",
+      "split": "train"
+    }
+  ],
+  "statistics": {
+    "total_validated": 1,
+    "splits": {
+      "train": 1,
+      "validation": 0,
+      "test": 0
+    },
+    "sources": [
+      "Test creator"
+    ],
+    "licenses": [
+      "CC0-1.0"
+    ]
+  }
+}

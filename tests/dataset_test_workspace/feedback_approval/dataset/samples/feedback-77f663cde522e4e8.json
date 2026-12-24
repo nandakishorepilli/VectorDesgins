@@ -1,0 +1,50 @@
+{
+  "dataset_schema_version": "1.0",
+  "sample_id": "feedback-77f663cde522e4e8",
+  "description": "A reviewed square",
+  "description_status": "reviewed_user",
+  "svg_path": "samples/feedback-77f663cde522e4e8.svg",
+  "vector_path": "samples/feedback-77f663cde522e4e8.json",
+  "source": "Reviewed user feedback db79278dd231ec36",
+  "license": "CC0-1.0",
+  "license_url": "",
+  "validation_status": "validated",
+  "dataset_version": "0.2.0",
+  "svg_sha256": "bf3e2dc131b694c53f5ea608275318e3fe01e8896b088b057542cc599353e01e",
+  "geometry_sha256": "77f663cde522e4e84848c2b7e4c3af856379989e799e488111bbb0e35ad3aac1",
+  "vector": {
+    "schema_version": "1.0",
+    "canvas": {
+      "width": 256,
+      "height": 256,
+      "view_box": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    "layers": [
+      {
+        "id": "layer1",
+        "name": "Artwork",
+        "shapes": [
+          {
+            "id": "shape1",
+            "fill": "#112233",
+            "stroke": "none",
+            "stroke_width": 0.0,
+            "type": "rect",
+            "x": 12.8,
+            "y": 12.8,
+            "width": 128.0,
+            "height": 128.0
+          }
+        ]
+      }
+    ],
+    "title": "Imported SVG"
+  },
+  "reviewer": "Reviewer",
+  "feedback_id": "db79278dd231ec36"
+}
