@@ -2,6 +2,8 @@
 
 VectorMind AI is a local text-to-vector workbench.
 
+Local ML-powered mathematical vector generation.
+
 `description → structured VectorMind IR → validated SVG → editable/exportable vector graphic`
 
 The app uses a promoted local ML checkpoint only when one exists in the local model registry. This checkout has no approved samples, trained checkpoint, or promoted ML model, so it uses the deterministic local baseline. No cloud inference, paid API, automatic dataset download, or automatic training is used.
