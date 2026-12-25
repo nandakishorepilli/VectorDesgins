@@ -1,6 +1,0 @@
-VectorMind AI Automated Review Queue (top 1 items)
-Generated: 2026-12-25T11:29:26.923461+00:00
-
-1. [PASS] box.png (triage_score=0.04)
-   strategy=logo paths=2 commands=10 bytes=811 bbox_cov=0.4479 mae=N/A edge_ov=N/A sil_iou=N/A
-

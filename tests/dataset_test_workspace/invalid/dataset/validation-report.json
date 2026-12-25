@@ -1,9 +1,0 @@
-[
-  {
-    "path": "art.svg",
-    "status": "rejected",
-    "code": "import_failed",
-    "message": "Description is not reviewed ground truth; use a reviewed_* description_status.",
-    "sample_id": null
-  }
-]

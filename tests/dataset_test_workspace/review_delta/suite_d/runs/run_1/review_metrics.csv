@@ -1,4 +1,0 @@
-image_name,svg_name,status,source_id,strategy,verdict,triage_score,valid_xml,non_empty_geometry,path_count,command_count,curve_count,line_count,svg_bytes,bbox_coverage,runtime_ms,high_complexity,strategy_mismatch,rgb_mae,edge_overlap,silhouette_iou,delta_paths,delta_commands,delta_mae,delta_sil_iou,delta_triage_score,regression_reasons,comparison_status,ai_note,repair_status,repaired_svg_path,repaired_pdf_path,flags,error
-bad.png,bad.svg,success,,logo,PASS,1.51,True,True,1,5,0,3,211,0.4583,N/A,False,,1.49,1.0,0.9778,N/A,N/A,N/A,N/A,N/A,,,,,,,,
-good.png,good.svg,success,,logo,REVIEW,78.75,True,True,1,5,0,3,211,0.0065,N/A,False,,64.115,0.1904,0.0207,N/A,N/A,N/A,N/A,N/A,,,,,,,low_bbox_coverage;high_rgb_mae;low_silhouette_iou;low_edge_overlap,
-same.png,same.svg,success,,logo,PASS,1.52,True,True,1,5,0,3,211,0.4583,N/A,False,,1.515,1.0,0.9778,N/A,N/A,N/A,N/A,N/A,,,,,,,,
