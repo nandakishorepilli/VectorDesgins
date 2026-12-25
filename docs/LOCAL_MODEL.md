@@ -1,4 +1,6 @@
-# Local text-to-vector model
+# Experimental local prompt-to-vector model
+
+> This document describes a preserved research experiment, not VectorMind AI's primary product workflow. The application is an image-to-editable-vector reconstruction system. Any future image model should produce segmentation/boundary evidence for `reconstruction/` and must pass the same Vector IR validation described here.
 
 ## Design decision
 

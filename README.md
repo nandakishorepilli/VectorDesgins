@@ -1,21 +1,41 @@
 # VectorMind AI
 
-VectorMind AI is a local text-to-vector workbench.
+VectorMind AI reconstructs existing raster images as editable vector graphics. Upload a signature, logo, drawing, or illustration; the local baseline analyses regions and boundaries, simplifies them into mathematical paths, restores region colours, and produces a validated SVG that can be edited and exported.
 
-Local ML-powered mathematical vector generation.
+`raster image → preprocessing → region/boundary detection → geometry reconstruction → colour regions → editable SVG`
 
-`description → structured VectorMind IR → validated SVG → editable/exportable vector graphic`
+## Why it exists
 
-The app uses a promoted local ML checkpoint only when one exists in the local model registry. This checkout has no approved samples, trained checkpoint, or promoted ML model, so it uses the deterministic local baseline. No cloud inference, paid API, automatic dataset download, or automatic training is used.
+Raster graphics are difficult to scale or revise. VectorMind AI preserves the visual structure of an existing image as separate, meaningful vector objects rather than turning a text prompt into arbitrary artwork. Prompt-to-vector remains a clearly labelled experimental feature only.
+
+## Supported inputs and current capabilities
+
+- PNG, JPG, JPEG, and WebP uploads, validated for integrity, 15 MB size, 24 megapixels, and the Vector IR canvas limit.
+- Auto, signature, logo, and illustration reconstruction strategies. The current strategies tune a common OpenCV baseline; they are not trained category-specific models.
+- Local contrast handling, palette clustering, colour-region masks, contour cleanup, polygon simplification, and separate editable SVG paths.
+- Original-image and detected-boundary inspection, fill/stroke/geometry/layer edits, safe SVG validation, and SVG/PNG/PDF exports.
+- Controlled feedback review and the existing licensed SVG dataset/import pipeline.
+
+The initial baseline favours compact editable paths over pixel-for-pixel tracing. It does not embed the uploaded raster in SVG output.
 
 ## Architecture
 
-- `model/` — deterministic baseline and typed geometry.
-- `vector_engine/` — strict IR validation, SVG serialization, sanitization, preview, and exports.
-- `editor/` — safe element/layer visibility, color, stroke, and supported geometry-attribute editing.
-- `data/` — licensed SVG import, normalizing, manifests, and split utilities.
-- `learning/` — optional PyTorch Transformer, tokenizer, training, evaluation, inference, feedback candidates, and model registry.
-- `benchmarks/` — frozen benchmark specification; empty until held-out approved samples exist.
+| Stage | Current implementation |
+| --- | --- |
+| Ingestion | Pillow verification and explicit size, format, dimension, and pixel limits. |
+| Preprocessing | RGBA working copy, contrast normalization, signature-oriented denoising. |
+| Structure detection | OpenCV colour clustering, region masks, morphology, contour hierarchy, and noise-area filtering. |
+| Geometry reconstruction | Contours are simplified with `approxPolyDP` into strict VectorMind IR path commands (`M/L/Z`), preserving separate regions rather than every source pixel. |
+| Colour reconstruction | Each retained spatial region receives its clustered source colour; holes are retained as boundary paths. |
+| Vector document | The existing strict IR validator, SVG generator, sanitizer, editor, preview, and export modules remain the system of record. |
+
+The pipeline is deliberately modular. A future segmentation or stroke model can provide masks/boundaries to `reconstruction/` without bypassing geometry fitting, Vector IR validation, or SVG security.
+
+## Mathematical geometry and colour
+
+The baseline samples contours from image regions, removes small fragments, and approximates each contour using a configurable tolerance. This reduces control-point count while retaining perceptually important boundaries. The current baseline emits polygonal paths; the existing Vector IR also supports quadratic/cubic Bézier paths, circles, ellipses, rectangles, and polygons. Curve fitting for signatures and primitive fitting for logos are planned refinements.
+
+Colours are clustered from visible pixels, then assigned to their corresponding masks and reconstructed paths. This preserves colour-region relationships rather than applying an average colour globally. Gradients, complex transparency compositing, and full fill-rule hole semantics are not yet reconstructed.
 
 ## Installation and running
 
@@ -28,59 +48,43 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Run tests with `.\.venv\Scripts\pytest.exe -q`.
-
-For ML features, install a user-selected PyTorch build for the installed NVIDIA driver from [pytorch.org](https://pytorch.org/get-started/locally/), then install `requirements-ml.txt`. The project never downloads it automatically. See [docs/LOCAL_MODEL.md](docs/LOCAL_MODEL.md) for 4 GB RTX 3050 settings.
+OpenCV and NumPy are required by the primary reconstruction baseline. PNG/PDF preview/export additionally needs CairoSVG and its native Cairo runtime; SVG reconstruction and download remain available if that runtime is absent.
 
 ## Using the application
 
-1. Enter a design description and select **Generate vector**.
-2. Inspect the validated SVG preview.
-3. Select an element to change fill/stroke, width, visibility, or supported path/geometry values. Layers can be hidden/shown.
-4. Download SVG, PNG, or PDF. SVG remains the source of truth.
-5. Record **Accept**, **Reject**, or **Submit edited design** feedback.
+1. Upload a raster image.
+2. Choose Auto, Signature, Logo, or Illustration strategy and a geometry-detail level.
+3. Select **Reconstruct vector**.
+4. Compare the original with detected boundaries and inspect the editable SVG reconstruction.
+5. Select objects or layers to adjust geometry, colours, strokes, visibility, and layers.
+6. Export SVG, PNG, or PDF. SVG is the editable source of truth.
 
-Preview/PNG/PDF availability depends on a working CairoSVG/Cairo installation. SVG download/editing remains available when preview rendering is unavailable.
+## Dataset and model strategy
 
-## Dataset preparation
+No trained image model or checkpoint exists in this checkout. The application uses a working algorithmic OpenCV baseline and makes no cloud calls or automatic model downloads.
 
-No filename is treated as a description. Import only reviewed, properly licensed source SVGs:
+Long-term training data may include consented/licensed original rasters, generated reconstructions, human-corrected SVG/IR, approval status, geometry edits, colour corrections, and quality notes. User uploads are never automatically added to a dataset or used for training. The existing review gate, provenance, licensing, sanitization, duplicate detection, manifests, and deterministic split tooling stay in place. See [data/README.md](data/README.md).
+
+The legacy local prompt-to-vector research code is isolated as an experimental feature. [docs/LOCAL_MODEL.md](docs/LOCAL_MODEL.md) documents its status and should not be read as the primary product architecture.
+
+## Status, limitations, and roadmap
+
+Implemented: safe image ingestion; OpenCV baseline reconstruction; spatial colour regions; strict IR/SVG validation; editing; SVG/PNG/PDF exports; feedback review; and controlled dataset tooling.
+
+Partially implemented: category selection is available, but signature stroke continuity, logo primitive fitting, and illustration segmentation share the same baseline rather than specialised pipelines.
+
+Planned: adaptive background removal; Bézier/spline fitting; circle/ellipse detection; nested fill-rule support; pretrained segmentation evaluation; per-object control-point editing; curated paired raster/vector datasets; and evidence-based model evaluation.
+
+## Testing
+
+Run all tests with:
 
 ```powershell
-python -m data.dataset import .\incoming-svg .\datasets\approved .\metadata.json --version 0.1.0
-python -m data.dataset manifest .\datasets\approved --version 0.1.0
+.\.venv\Scripts\pytest.exe -q
 ```
 
-Read [data/README.md](data/README.md) for metadata, supported SVG subset, licensing, reports, and inspection commands.
+The suite covers geometry and SVG security, exports, dataset/feedback controls, app startup, image validation, and baseline reconstruction. Run the tests locally before reporting a result; actual results are recorded in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).
 
-## Local training and inference
+## Contributing
 
-After an approved corpus exists:
-
-```powershell
-python -m learning.train .\datasets\approved --output-dir .\checkpoints --version v0.1 --epochs 20 --batch-size 1 --gradient-accumulation 16
-python -m learning.evaluate .\datasets\approved v0.1-epoch020 --checkpoints-dir .\checkpoints --output evaluation.json
-python -m learning.inference "Create a simple cartoon cat with blue eyes and black outlines." v0.1-epoch020 --checkpoints-dir .\checkpoints --output cat.svg
-```
-
-Training refuses an empty dataset. Evaluation does not fabricate relevance, coordinate-accuracy, or rendered-similarity scores without a suitable benchmark protocol.
-
-## Controlled feedback, retraining, and versions
-
-Feedback is append-only in `feedback/feedback.jsonl` and records prompt, generated SVG, corrected SVG (only for edits), category, model/dataset versions, and timestamp.
-
-- Accept/reject actions are never training targets.
-- Only an edited SVG becomes a `pending_review` candidate.
-- A reviewer must provide a name and license/rights note to approve it into a new dataset version.
-- Training is always a separate user action.
-- Register an evaluated checkpoint in `model_registry.json`; it remains a candidate until a named reviewer supplies a passing benchmark comparison.
-- Promotion never overwrites a prior checkpoint. Rollback restores an existing non-active registered version with a reviewer and reason.
-
-## Troubleshooting
-
-- **“No validated samples exist”**: curate/import reviewed SVGs before training.
-- **PyTorch missing**: install a local CPU or NVIDIA-compatible CUDA build manually; the app baseline still works without it.
-- **Preview/export unavailable**: install a Windows Cairo runtime compatible with CairoSVG, or use SVG download directly.
-- **Edit rejected**: restore valid JSON geometry attributes and supported SVG values; safety validation rejects unsafe SVG.
-
-Current constraints and evidence are maintained in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).
+Keep reconstruction stages separate from Vector IR serialization, preserve security validation, avoid adding user uploads to datasets without explicit review and rights information, and document whether a capability is implemented, experimental, or planned. Please add focused tests for image categories and invalid inputs with every processing change.

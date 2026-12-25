@@ -1,5 +1,38 @@
 # VectorMind-AI project progress — Part 1
 
+## Architecture realignment: image-to-editable-vector reconstruction (2026-12-25)
+
+### Corrected product identity
+
+VectorMind AI's primary mission is **raster image to editable vector reconstruction**. The previous prompt-first workbench is retained only as a secondary experiment; it does not define the application, training direction, or user workflow.
+
+### Implemented in this realignment
+
+- Restored raster upload as the primary application entry point, preserving the original image for comparison.
+- Added `reconstruction/engine.py`, a local OpenCV baseline for palette clustering, spatial region masks, small-fragment filtering, morphology, contour hierarchy extraction, and simplified contour-to-Vector-IR conversion.
+- Added selectable `auto`, `signature`, `logo`, and `illustration` strategies. They are modular configurations over one baseline, not claims of trained or fully specialised processors.
+- Generates separate, safe editable SVG paths with their own region colours through the existing strict Vector IR validator and SVG generator. It does not embed a bitmap or apply one global average colour.
+- Shows original image and detected boundary preview before the existing editing/export surface. Existing editor, exports, SVG security validation, controlled feedback, and human approval remain in use.
+- Promoted NumPy/OpenCV from legacy-only optional dependencies to the primary requirements and added reconstruction/image-limit tests.
+
+### Current limitations and next phase
+
+- The geometry baseline currently simplifies contours to closed line paths. It does not yet fit Bézier/spline strokes, circles, ellipses, or logo primitives.
+- Signature continuity, adaptive background removal, hole fill-rule semantics, complex transparency, and illustration segmentation require dedicated follow-up work.
+- There is no trained image model, model checkpoint, benchmark, quality score, or automatic learning. Future model masks must feed the reconstruction interface and still pass IR/SVG validation.
+- Dataset tools currently curate reviewed SVG/vector assets. Extend their metadata contract for paired raster inputs and human reconstruction corrections before any image-model training.
+
+### Audit summary
+
+Reused unchanged: `vector_engine/`, `editor/`, exports, SVG security validation, dataset sanitization/manifests/splits, controlled feedback/review, and their tests. The old `legacy_raster/` upload helper was reused while its VTracer fallback remains unused. The prompt baseline and local ML research modules remain compatible as an isolated experimental path.
+
+### Verification (executed 2026-12-25)
+
+- `.\.venv\Scripts\python.exe -m compileall app.py reconstruction utils`: completed successfully.
+- Focused application/reconstruction tests: **6 passed**.
+- `.\.venv\Scripts\pytest.exe -q`: **140 passed** in 1.59 seconds.
+- Pytest printed the existing Windows temporary-directory cleanup `PermissionError` after reporting the passing result. This environment warning did not change pytest's zero exit code.
+
 ## Completed work
 
 - Inspected the original application, source modules, tests, and project configuration.

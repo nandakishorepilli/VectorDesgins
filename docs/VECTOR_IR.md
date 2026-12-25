@@ -2,6 +2,10 @@
 
 The mathematical vector engine accepts a strict JSON object, not arbitrary SVG. All values are absolute canvas coordinates; SVG is generated only after validation.
 
+## Role in image reconstruction
+
+The IR is the trusted output boundary for the raster reconstruction pipeline. `reconstruction/engine.py` supplies colour-region contour paths to this schema after image analysis; it never inserts the raster image into SVG. The baseline currently emits simplified `M/L/Z` contour paths, while future signature/shape fitting may emit the already-supported `Q`, `C`, circles, ellipses, rectangles, and polygons. Every producer, including a future model, must validate before rendering.
+
 ```json
 {
   "schema_version": "1.0",

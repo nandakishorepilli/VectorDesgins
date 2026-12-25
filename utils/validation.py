@@ -31,6 +31,8 @@ def validate_upload(file_name: str, data: bytes) -> Image.Image:
         raise ValidationError("This file is not a valid readable image.") from exc
     if image.width * image.height > MAX_PIXELS:
         raise ValidationError("Image has too many pixels (maximum 24 megapixels).")
+    if image.width > 16_384 or image.height > 16_384:
+        raise ValidationError("Image dimensions exceed the supported 16,384 pixel canvas limit.")
     return image
 
 

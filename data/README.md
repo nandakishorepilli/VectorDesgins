@@ -2,6 +2,10 @@
 
 `data/dataset.py` imports SVGs only when each file has explicit, reviewed metadata. No files are downloaded and no description is inferred from a filename.
 
+## Image reconstruction data direction
+
+The current importer intentionally remains SVG/vector-only and must not be treated as an image-model dataset. For future VectorMind reconstruction research, keep a separately reviewed, licensed and consented raster original alongside its generated reconstruction, human-corrected SVG/IR, approval decision, and quality notes. Do not automatically ingest application uploads or train from feedback. Extend this contract deliberately before paired raster/vector training so provenance, duplicate grouping, rights, and train/validation/test separation cover both sides of each pair.
+
 Directory layout:
 
 ```
