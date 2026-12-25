@@ -5,7 +5,7 @@
   "description_status": "reviewed_user",
   "svg_path": "samples/feedback-77f663cde522e4e8.svg",
   "vector_path": "samples/feedback-77f663cde522e4e8.json",
-  "source": "Reviewed user feedback db79278dd231ec36",
+  "source": "Reviewed user feedback 20a320156f778107",
   "license": "CC0-1.0",
   "license_url": "",
   "validation_status": "validated",
@@ -46,5 +46,5 @@
     "title": "Imported SVG"
   },
   "reviewer": "Reviewer",
-  "feedback_id": "db79278dd231ec36"
+  "feedback_id": "20a320156f778107"
 }

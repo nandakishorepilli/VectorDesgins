@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-25T11:29:27.150154+00:00",
+  "engine_config": {
+    "strategy": "logo",
+    "detail": 6,
+    "schema_version": "1.0",
+    "engine_config_hash": "b572342c01f8db6bc6a4768b2a6f5bef823d3cdc9f8b0a2707b0bee6a949de9b"
+  },
+  "items": {
+    "first.png": {
+      "id": "first.png",
+      "image_name": "first.png",
+      "input_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/inputs/first.png",
+      "svg_name": "first.svg",
+      "output_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/runs/run_1/svgs/first.svg",
+      "svg_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/runs/run_1/svgs/first.svg",
+      "pdf_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/runs/run_1/svgs/first.pdf",
+      "pdf_bytes": 1477,
+      "pdf_error": "",
+      "input_sha256": "e4be2aa8dd1734615768655f3df4b3fd239586ff321134e2ea9ba696e9410cd5",
+      "engine_config_hash": "b572342c01f8db6bc6a4768b2a6f5bef823d3cdc9f8b0a2707b0bee6a949de9b",
+      "requested_strategy": "logo",
+      "detail": 6,
+      "strategy": "logo",
+      "status": "success",
+      "path_count": 2,
+      "command_count": 10,
+      "node_count": 10,
+      "svg_bytes": 811,
+      "runtime_ms": 15.01,
+      "source_id": null,
+      "error": ""
+    },
+    "third.png": {
+      "id": "third.png",
+      "image_name": "third.png",
+      "input_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/inputs/third.png",
+      "svg_name": "third.svg",
+      "output_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/runs/run_1/svgs/third.svg",
+      "svg_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/runs/run_1/svgs/third.svg",
+      "pdf_path": "C:/Users/Nandu/Desktop/VectorMind-AI/tests/dataset_test_workspace/benchmark_cli/suite_c/runs/run_1/svgs/third.pdf",
+      "pdf_bytes": 1477,
+      "pdf_error": "",
+      "input_sha256": "2ca06e4633d201a2981a997663f2f74126ec42de95f7734c4794ad9ef42ded65",
+      "engine_config_hash": "b572342c01f8db6bc6a4768b2a6f5bef823d3cdc9f8b0a2707b0bee6a949de9b",
+      "requested_strategy": "logo",
+      "detail": 6,
+      "strategy": "logo",
+      "status": "success",
+      "path_count": 2,
+      "command_count": 10,
+      "node_count": 10,
+      "svg_bytes": 811,
+      "runtime_ms": 16.1,
+      "source_id": null,
+      "error": ""
+    }
+  }
+}

@@ -1,0 +1,4 @@
+image name,svg name,status,error if any,path count
+alpha.png,alpha.svg,success,,3
+beta.png,beta.svg,success,,2
+copy_of_alpha.png,,duplicate_of,,0

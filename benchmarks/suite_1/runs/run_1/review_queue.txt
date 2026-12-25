@@ -1,0 +1,63 @@
+VectorMind AI Automated Review Queue (top 15 items)
+Generated: 2026-12-25T05:49:43.410845+00:00
+
+1. [REVIEW] chatgpt logo.jpg (triage_score=77.72)
+   strategy=signature paths=2 commands=110 bytes=3357 bbox_cov=0.7028 mae=70.787 edge_ov=0.4244 sil_iou=0.0524
+   flags: logo_as_signature;high_rgb_mae;low_silhouette_iou;moderate_edge_overlap
+
+2. [REVIEW] cat logo.jpg (triage_score=68.07)
+   strategy=signature paths=4 commands=212 bytes=5673 bbox_cov=0.5834 mae=63.525 edge_ov=0.8649 sil_iou=0.2113
+   flags: logo_as_signature;high_rgb_mae;low_silhouette_iou
+
+3. [REVIEW] bmw logo.jpg (triage_score=62.9)
+   strategy=illustration paths=35 commands=867 bytes=25767 bbox_cov=0.6772 mae=72.004 edge_ov=0.7913 sil_iou=0.13
+   flags: logo_as_illustration;high_rgb_mae;low_silhouette_iou
+
+4. [REVIEW] rabit logo.jpg (triage_score=62.21)
+   strategy=signature paths=6 commands=329 bytes=8161 bbox_cov=0.5178 mae=42.446 edge_ov=0.9228 sil_iou=0.2037
+   flags: logo_as_signature;elevated_rgb_mae;low_silhouette_iou
+
+5. [REVIEW] girlss.jpg (triage_score=61.06)
+   strategy=illustration paths=992 commands=20630 bytes=788652 bbox_cov=1.0 mae=44.146 edge_ov=0.9685 sil_iou=0.9742
+   flags: high_paths;high_commands;large_svg;elevated_rgb_mae
+
+6. [REVIEW] dino.jpg (triage_score=57.2)
+   strategy=signature paths=2 commands=136 bytes=2558 bbox_cov=0.5456 mae=60.034 edge_ov=0.7378 sil_iou=0.0951
+   flags: high_rgb_mae;low_silhouette_iou
+
+7. [REVIEW] Lotus Girl.jpg (triage_score=55.68)
+   strategy=illustration paths=1014 commands=20016 bytes=604103 bbox_cov=1.0 mae=34.201 edge_ov=0.9195 sil_iou=0.9479
+   flags: high_paths;high_commands;large_svg;elevated_rgb_mae
+
+8. [REVIEW] vertical image.jpg (triage_score=52.06)
+   strategy=illustration paths=869 commands=15883 bytes=584144 bbox_cov=1.0 mae=32.22 edge_ov=0.9442 sil_iou=0.9372
+   flags: high_paths;high_commands;large_svg;elevated_rgb_mae
+
+9. [REVIEW] indain art girl.jpg (triage_score=51.69)
+   strategy=illustration paths=823 commands=17266 bytes=538949 bbox_cov=1.0 mae=33.736 edge_ov=0.9458 sil_iou=0.9746
+   flags: high_paths;high_commands;large_svg;elevated_rgb_mae
+
+10. [REVIEW] car logo.jpg (triage_score=51.08)
+   strategy=signature paths=5 commands=499 bytes=11440 bbox_cov=0.6584 mae=25.581 edge_ov=0.9026 sil_iou=0.1927
+   flags: logo_as_signature;elevated_rgb_mae;low_silhouette_iou
+
+11. [REVIEW] demon slayer.jpg (triage_score=41.47)
+   strategy=illustration paths=741 commands=13314 bytes=462358 bbox_cov=1.0 mae=22.454 edge_ov=0.9547 sil_iou=0.9416
+   flags: high_paths;high_commands
+
+12. [REVIEW] download (1).jpg (triage_score=37.72)
+   strategy=illustration paths=528 commands=17044 bytes=650893 bbox_cov=1.0 mae=19.43 edge_ov=0.9073 sil_iou=0.9908
+   flags: elevated_paths;high_commands;large_svg
+
+13. [REVIEW] Batman logo.jpg (triage_score=37.05)
+   strategy=logo paths=28 commands=1132 bytes=28006 bbox_cov=0.9411 mae=67.054 edge_ov=0.9757 sil_iou=0.9924
+   flags: high_rgb_mae
+
+14. [REVIEW] gay itachi.jpg (triage_score=32.76)
+   strategy=illustration paths=496 commands=13447 bytes=380113 bbox_cov=1.0 mae=16.532 edge_ov=0.9588 sil_iou=0.9983
+   flags: elevated_paths;high_commands
+
+15. [REVIEW] opm sticker.jpg (triage_score=31.39)
+   strategy=signature paths=21 commands=362 bytes=10630 bbox_cov=0.5652 mae=16.069 edge_ov=0.6955 sil_iou=0.2542
+   flags: low_silhouette_iou
+

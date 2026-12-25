@@ -1,0 +1,48 @@
+{
+  "dataset_schema_version": "1.0",
+  "sample_id": "svg-1440670184fa9f8e",
+  "description": "Reviewed red square",
+  "description_status": "reviewed_manual",
+  "svg_path": "samples/svg-1440670184fa9f8e.svg",
+  "vector_path": "samples/svg-1440670184fa9f8e.json",
+  "source": "Test author",
+  "license": "CC0-1.0",
+  "license_url": "",
+  "validation_status": "validated",
+  "dataset_version": "v1",
+  "svg_sha256": "9f5db5516f8bef9614cf5e77c9b3bcd7825de8de6d56e96e4a343421165ec8f9",
+  "geometry_sha256": "1440670184fa9f8e83aa441f1600e163899a3afbe0fe859c3797d50692e37aee",
+  "vector": {
+    "schema_version": "1.0",
+    "canvas": {
+      "width": 256,
+      "height": 256,
+      "view_box": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    "layers": [
+      {
+        "id": "layer1",
+        "name": "Artwork",
+        "shapes": [
+          {
+            "id": "shape1",
+            "fill": "#ff0000",
+            "stroke": "none",
+            "stroke_width": 0.0,
+            "type": "rect",
+            "x": 32.0,
+            "y": 32.0,
+            "width": 128.0,
+            "height": 128.0
+          }
+        ]
+      }
+    ],
+    "title": "Imported SVG"
+  }
+}

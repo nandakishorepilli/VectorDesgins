@@ -2,6 +2,12 @@
 
 > This document describes a preserved research experiment, not VectorMind AI's primary product workflow. The application is an image-to-editable-vector reconstruction system. Any future image model should produce segmentation/boundary evidence for `reconstruction/` and must pass the same Vector IR validation described here.
 
+## Phase 5 reconstruction-model interfaces
+
+`learning/reconstruction.py` defines the current image-model boundary. A compatible segmentation/boundary model returns `ReconstructionPrediction`: integer region labels, an aligned boundary map, and an RGB palette. `prediction_to_svg()` passes those regions back to `reconstruction.reconstruct_image`; the model never emits SVG directly.
+
+The module also supplies grouped split assignment and offline metrics (IoU, Dice, boundary F-score, Chamfer distance, colour error, and SVG complexity). `prepare` validates a paired dataset and writes `training-plan.json` with model source/license and split assignments. It does **not** download weights, create a checkpoint, or run training. Select a suitably licensed pretrained segmentation/boundary architecture and implement a narrow `ReconstructionModel` adapter before fine-tuning.
+
 ## Design decision
 
 | Option | Strength | Cost/risk | Decision |

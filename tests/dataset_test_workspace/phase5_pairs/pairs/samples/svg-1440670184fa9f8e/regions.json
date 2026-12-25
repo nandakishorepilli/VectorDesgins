@@ -1,0 +1,10 @@
+[
+  {
+    "label": 1,
+    "shape_id": "shape1",
+    "layer_id": "layer1",
+    "fill": "#ff0000",
+    "stroke": "none",
+    "stroke_width": 0.0
+  }
+]

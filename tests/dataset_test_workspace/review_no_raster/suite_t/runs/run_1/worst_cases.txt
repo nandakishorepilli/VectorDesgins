@@ -1,0 +1,7 @@
+Top 10 cases ranked by failure, then path count.
+
+1. box.png
+   status: success
+   svg: box.svg
+   path_count: 2
+

@@ -4,7 +4,7 @@ from __future__ import annotations
 from io import BytesIO
 from pathlib import Path
 import xml.etree.ElementTree as ET
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 MAX_FILE_BYTES = 15 * 1024 * 1024
@@ -26,7 +26,8 @@ def validate_upload(file_name: str, data: bytes) -> Image.Image:
     try:
         with Image.open(BytesIO(data)) as probe:
             probe.verify()
-        image = Image.open(BytesIO(data)).convert("RGBA")
+        with Image.open(BytesIO(data)) as opened:
+            image = ImageOps.exif_transpose(opened).convert("RGBA")
     except (UnidentifiedImageError, OSError, SyntaxError) as exc:
         raise ValidationError("This file is not a valid readable image.") from exc
     if image.width * image.height > MAX_PIXELS:

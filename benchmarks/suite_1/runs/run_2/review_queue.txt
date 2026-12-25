@@ -1,0 +1,78 @@
+VectorMind AI Automated Review Queue (top 15 items)
+Generated: 2026-12-25T06:28:23.630148+00:00
+
+1. [REVIEW] girlss.jpg (triage_score=54.86)
+   strategy=illustration paths=650 commands=9495 bytes=331774 bbox_cov=1.0 mae=50.664 edge_ov=0.9613 sil_iou=0.975
+   flags: elevated_paths;elevated_commands;high_rgb_mae
+   delta: regressed (paths=-342, cmds=-11135, mae=6.518)
+
+2. [REVIEW] opm sticker.jpg (triage_score=33.0)
+   strategy=signature paths=21 commands=362 bytes=10630 bbox_cov=0.5652 mae=15.986 edge_ov=0.6841 sil_iou=0.1794
+   flags: low_silhouette_iou
+   delta: regressed (paths=0, cmds=0, mae=-0.083)
+
+3. [REVIEW] annya sticker.jpg (triage_score=27.6)
+   strategy=signature paths=89 commands=1436 bytes=43566 bbox_cov=0.5893 mae=17.217 edge_ov=0.9573 sil_iou=0.3899
+   flags: low_silhouette_iou
+   delta: regressed (paths=0, cmds=0, mae=-2.244)
+
+4. [WATCH] Lotus Girl.jpg (triage_score=50.4)
+   strategy=illustration paths=650 commands=9494 bytes=264211 bbox_cov=0.9973 mae=41.353 edge_ov=0.8912 sil_iou=0.948
+   flags: elevated_paths;elevated_commands;elevated_rgb_mae
+   delta: regressed (paths=-364, cmds=-10522, mae=7.152)
+
+5. [WATCH] indain art girl.jpg (triage_score=47.8)
+   strategy=illustration paths=559 commands=9491 bytes=255714 bbox_cov=1.0 mae=41.319 edge_ov=0.941 sil_iou=0.9743
+   flags: elevated_paths;elevated_commands;elevated_rgb_mae
+   delta: regressed (paths=-264, cmds=-7775, mae=7.583)
+
+6. [WATCH] vertical image.jpg (triage_score=42.88)
+   strategy=illustration paths=500 commands=9479 bytes=311572 bbox_cov=1.0 mae=34.014 edge_ov=0.9227 sil_iou=0.9357
+   flags: elevated_paths;elevated_commands;elevated_rgb_mae
+   delta: regressed (paths=-369, cmds=-6404, mae=1.794)
+
+7. [WATCH] demon slayer.jpg (triage_score=35.57)
+   strategy=illustration paths=521 commands=9492 bytes=310181 bbox_cov=1.0 mae=23.757 edge_ov=0.9446 sil_iou=0.9414
+   flags: elevated_paths;elevated_commands
+   delta: improved (paths=-220, cmds=-3822, mae=1.303)
+
+8. [WATCH] download (1).jpg (triage_score=34.39)
+   strategy=illustration paths=508 commands=9493 bytes=300471 bbox_cov=1.0 mae=22.397 edge_ov=0.881 sil_iou=0.9913
+   flags: elevated_paths;elevated_commands
+   delta: regressed (paths=-20, cmds=-7551, mae=2.967)
+
+9. [WATCH] small girl.jpg (triage_score=33.72)
+   strategy=illustration paths=448 commands=9295 bytes=296975 bbox_cov=1.0 mae=21.159 edge_ov=0.904 sil_iou=0.9115
+   flags: elevated_paths;elevated_commands
+   delta: regressed (paths=30, cmds=423, mae=8.262)
+
+10. [WATCH] Shizuku Murasaki Icon.jpg (triage_score=32.52)
+   strategy=illustration paths=275 commands=8490 bytes=229337 bbox_cov=1.0 mae=22.741 edge_ov=0.9129 sil_iou=0.8564
+   flags: elevated_commands
+   delta: unchanged (paths=0, cmds=0, mae=0.319)
+
+11. [WATCH] indian art girl 2.jpg (triage_score=29.37)
+   strategy=illustration paths=438 commands=9158 bytes=278886 bbox_cov=1.0 mae=18.575 edge_ov=0.9655 sil_iou=0.9784
+   flags: elevated_paths;elevated_commands
+   delta: improved (paths=-6, cmds=-48, mae=-1.006)
+
+12. [WATCH] gay itachi.jpg (triage_score=29.33)
+   strategy=illustration paths=496 commands=9487 bytes=256158 bbox_cov=1.0 mae=17.203 edge_ov=0.9548 sil_iou=0.9983
+   flags: elevated_paths;elevated_commands
+   delta: improved (paths=0, cmds=-3960, mae=0.671)
+
+13. [WATCH] Frieren sticker.jpg (triage_score=29.27)
+   strategy=logo paths=128 commands=2957 bytes=80667 bbox_cov=0.5695 mae=17.156 edge_ov=0.9098 sil_iou=0.7439
+   flags: scene_as_logo
+   delta: regressed (paths=-6, cmds=-6, mae=-0.674)
+
+14. [WATCH] sakura weired pose.jpg (triage_score=26.79)
+   strategy=illustration paths=376 commands=7974 bytes=286230 bbox_cov=1.0 mae=16.858 edge_ov=0.9457 sil_iou=0.9587
+   flags: elevated_commands
+   delta: unchanged (paths=0, cmds=0, mae=0.155)
+
+15. [WATCH] normal girl.jpg (triage_score=26.29)
+   strategy=illustration paths=507 commands=9489 bytes=299741 bbox_cov=0.9516 mae=11.181 edge_ov=0.9591 sil_iou=0.9439
+   flags: elevated_paths;elevated_commands
+   delta: regressed (paths=-13, cmds=-322, mae=2.62)
+

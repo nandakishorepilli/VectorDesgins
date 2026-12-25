@@ -1,0 +1,13 @@
+image_name,baseline_verdict,current_verdict,delta_paths,delta_commands,delta_mae,delta_sil_iou,delta_triage_score,regression_reasons,flags,error
+annya sticker.jpg,WATCH,REVIEW,0,0,-2.244,-0.0973,0.22,verdict_drop;sil_iou_drop,low_silhouette_iou,
+car logo.jpg,REVIEW,PASS,220,5386,-18.941,0.6072,-33.22,command_regression,,
+download (1).jpg,REVIEW,WATCH,-20,-7551,2.967,0.0005,-3.33,mae_spike,elevated_paths;elevated_commands,
+Frieren sticker.jpg,PASS,WATCH,-6,-6,-0.674,0.0181,5.01,verdict_drop;triage_score_spike,scene_as_logo,
+girlss.jpg,REVIEW,REVIEW,-342,-11135,6.518,0.0008,-6.2,mae_spike,elevated_paths;elevated_commands;high_rgb_mae,
+indain art girl.jpg,REVIEW,WATCH,-264,-7775,7.583,-0.0003,-3.89,mae_spike,elevated_paths;elevated_commands;elevated_rgb_mae,
+Lotus Girl.jpg,REVIEW,WATCH,-364,-10522,7.152,0.0001,-5.28,mae_spike,elevated_paths;elevated_commands;elevated_rgb_mae,
+Mikasa Ackerman Barcelona.jpg,WATCH,WATCH,0,0,0.846,-0.0181,2.52,triage_score_spike,elevated_commands,
+normal girl.jpg,WATCH,WATCH,-13,-322,2.62,-0.0186,-3.95,mae_spike,elevated_paths;elevated_commands,
+opm sticker.jpg,REVIEW,REVIEW,0,0,-0.083,-0.0748,1.61,sil_iou_drop,low_silhouette_iou,
+small girl.jpg,WATCH,WATCH,30,423,8.262,-0.001,1.17,mae_spike,elevated_paths;elevated_commands,
+vertical image.jpg,REVIEW,WATCH,-369,-6404,1.794,-0.0015,-9.18,mae_spike,elevated_paths;elevated_commands;elevated_rgb_mae,

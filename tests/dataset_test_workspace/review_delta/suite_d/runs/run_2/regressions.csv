@@ -1,0 +1,2 @@
+image_name,baseline_verdict,current_verdict,delta_paths,delta_commands,delta_mae,delta_sil_iou,delta_triage_score,regression_reasons,flags,error
+bad.png,PASS,REVIEW,0,0,63.834,-0.9571,77.24,verdict_drop;sil_iou_drop;mae_spike;triage_score_spike,low_bbox_coverage;high_rgb_mae;low_silhouette_iou;low_edge_overlap,

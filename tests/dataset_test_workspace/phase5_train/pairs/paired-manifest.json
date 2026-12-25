@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "samples": [
+    {
+      "sample_id": "svg-1440670184fa9f8e",
+      "dataset_schema_version": "1.0",
+      "input_path": "samples/svg-1440670184fa9f8e/input.png",
+      "mask_path": "samples/svg-1440670184fa9f8e/segmentation_mask.png",
+      "boundary_path": "samples/svg-1440670184fa9f8e/boundary_map.png",
+      "reference_svg_path": "samples/svg-1440670184fa9f8e/reference.svg",
+      "regions_path": "samples/svg-1440670184fa9f8e/regions.json",
+      "width": 256,
+      "height": 256,
+      "source": "Test author",
+      "license": "CC0-1.0",
+      "license_url": "",
+      "svg_sha256": "9f5db5516f8bef9614cf5e77c9b3bcd7825de8de6d56e96e4a343421165ec8f9",
+      "geometry_sha256": "1440670184fa9f8e83aa441f1600e163899a3afbe0fe859c3797d50692e37aee",
+      "category": "general_artwork",
+      "annotation_status": "human_reviewed",
+      "quality_review_status": "approved",
+      "artwork_group_id": "art-1"
+    }
+  ],
+  "transforms": {
+    "blur_radius": 0.0,
+    "noise_stddev": 0.0,
+    "jpeg_quality": null
+  }
+}

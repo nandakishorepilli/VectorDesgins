@@ -6,6 +6,43 @@
 
 The current importer intentionally remains SVG/vector-only and must not be treated as an image-model dataset. For future VectorMind reconstruction research, keep a separately reviewed, licensed and consented raster original alongside its generated reconstruction, human-corrected SVG/IR, approval decision, and quality notes. Do not automatically ingest application uploads or train from feedback. Extend this contract deliberately before paired raster/vector training so provenance, duplicate grouping, rights, and train/validation/test separation cover both sides of each pair.
 
+## Paired reconstruction contract (implemented)
+
+`data.paired_dataset` builds deterministic synthetic pairs only from this module's already-approved SVG samples. It copies the sanitized reference SVG without modifying it, then renders the validated Vector IR to aligned files:
+
+```text
+samples/<id>/
+  reference.svg             immutable approved ground truth
+  input.png                 raster training input
+  segmentation_mask.png     16-bit instance/region labels
+  boundary_map.png          binary boundary labels
+  regions.json              shape IDs, layer IDs, fill/stroke colours
+paired-manifest.json        provenance, categories, alignment paths/statuses
+```
+
+Annotations are a JSON mapping from approved sample ID to exactly:
+
+```json
+{
+  "svg-...": {
+    "category": "logo",
+    "annotation_status": "synthetic_verified",
+    "quality_review_status": "approved",
+    "artwork_group_id": "brand-family-17"
+  }
+}
+```
+
+Categories are `signature`, `logo`, `anime_illustration`, and `general_artwork`; annotation status is `synthetic_verified` or `human_reviewed`. Only `approved` quality-review samples are emitted. `artwork_group_id` is mandatory and is used for leakage-safe splits.
+
+Generate pairs locally:
+
+```powershell
+python -m data.paired_cli .\datasets\approved .\datasets\paired .\paired-annotations.json --blur-radius 0.4 --noise-stddev 1.5
+```
+
+Blur, deterministic noise, and JPEG-quality configuration are supported appearance transforms. They do not alter the masks, boundaries, or reference coordinates, so alignment remains valid. Resampling/cropping transforms are intentionally not included until their label-transform policy is reviewed.
+
 Directory layout:
 
 ```

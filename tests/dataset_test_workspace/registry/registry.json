@@ -11,7 +11,7 @@
       },
       "training_run": "run-1",
       "status": "active",
-      "registered_at": "2026-12-24T15:46:00.225075+00:00",
+      "registered_at": "2026-12-25T11:29:28.782699+00:00",
       "promoted_by": "Reviewer",
       "benchmark_comparison": {
         "candidate_validity": 1
@@ -22,14 +22,14 @@
     {
       "action": "registered",
       "version": "v0.1",
-      "at": "2026-12-24T15:46:00.225085+00:00"
+      "at": "2026-12-25T11:29:28.782719+00:00"
     },
     {
       "action": "promoted",
       "version": "v0.1",
       "previous_version": null,
       "reviewer": "Reviewer",
-      "at": "2026-12-24T15:46:00.234319+00:00"
+      "at": "2026-12-25T11:29:28.793503+00:00"
     }
   ]
 }

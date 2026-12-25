@@ -2,14 +2,16 @@
 from __future__ import annotations
 
 import json
+import re
 import xml.etree.ElementTree as ET
 from typing import Any
 
 from vector_engine.path_generator import format_number, path_data
-from vector_engine.validator import sanitize_svg, validate_document
+from vector_engine.validator import VectorValidationError, sanitize_svg, validate_document
 
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
+_SAFE_META_KEY = re.compile(r"^[a-z][a-z0-9-]{0,31}$")
 
 
 def _tag(name: str) -> str:
@@ -17,10 +19,28 @@ def _tag(name: str) -> str:
 
 
 def _paint(shape: dict[str, Any], precision: int) -> dict[str, str]:
-    return {"id": shape["id"], "fill": shape["fill"], "stroke": shape["stroke"], "stroke-width": format_number(shape["stroke_width"], precision)}
+    attrs = {"id": shape["id"], "fill": shape["fill"], "stroke": shape["stroke"], "stroke-width": format_number(shape["stroke_width"], precision)}
+    if shape["fill"] != "none" and shape["stroke"] == "none":
+        # A sub-pixel same-colour stroke makes neighbouring fitted fills overlap
+        # at rasterization time.  It removes anti-alias hairline seams without
+        # adding geometry or changing the editable IR/path budget.
+        attrs.update({
+            "stroke": shape["fill"],
+            "stroke-width": format_number(0.6, precision),
+            "stroke-linejoin": "round",
+            "paint-order": "stroke fill",
+            "data-vectormind-seam-bleed": "0.3",
+        })
+    elif shape["stroke"] != "none":
+        attrs.update({"stroke-linecap": "round", "stroke-linejoin": "round"})
+    return attrs
 
 
-def document_to_svg(document: str | dict[str, Any], precision: int = 4) -> str:
+def document_to_svg(
+    document: str | dict[str, Any],
+    precision: int = 4,
+    metadata: dict[str, str] | None = None,
+) -> str:
     """Convert validated JSON geometry into sanitized, editable SVG."""
     if isinstance(precision, bool) or not isinstance(precision, int) or not 0 <= precision <= 10:
         raise ValueError("precision must be an integer between 0 and 10.")
@@ -31,9 +51,17 @@ def document_to_svg(document: str | dict[str, Any], precision: int = 4) -> str:
         "width": format_number(canvas["width"], precision),
         "height": format_number(canvas["height"], precision),
         "viewBox": " ".join(format_number(value, precision) for value in view_box),
+        "preserveAspectRatio": "xMidYMid meet",
         "role": "img",
         "data-vectormind-schema": validated["schema_version"],
     }
+    if metadata is not None:
+        for key, value in metadata.items():
+            if not isinstance(key, str) or not _SAFE_META_KEY.fullmatch(key):
+                raise VectorValidationError(f"Unsupported SVG metadata key {key!r}.")
+            if not isinstance(value, str) or len(value) > 128:
+                raise VectorValidationError(f"SVG metadata value for {key!r} must be a short string.")
+            root_attrs[f"data-vectormind-{key}"] = value
     if validated.get("relationships"):
         root_attrs["data-vectormind-relationships"] = json.dumps(
             validated["relationships"],
